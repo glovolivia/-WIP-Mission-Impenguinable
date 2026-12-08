@@ -15,15 +15,19 @@ export class TestingLevel extends Phaser.Scene {
 
 	preload() {
 		this.load.tilemapTiledJSON('Test-LVL', 'assets/TileMaps/TileSets/test_tilemap.json');
+		this.load.spritesheet('testing_level', 'assets/TileMaps/TileSets/scifitiles-sheet.png', {
+			frameWidth: 32,
+			frameHeight: 32
+		});
 
 		//These are all just for testing, will need more proper looking art assets
-		this.load.image('testing_level', 'assets/TileMaps/TileSets/scifitiles-sheet.png');
 		this.load.image('gate', 'assets/Graphics/chain.png');
 		this.load.image('pressure_plate', 'assets/TileMaps/TileSets/Pixel_Top-down_Town_Tileset_v1.0/PNG/native/props/stop_sign.png');
 		this.load.image('pressure_plate_down', 'assets/TileMaps/TileSets/Pixel_Top-down_Town_Tileset_v1.0/PNG/native/props/street_sign.png');
 		this.load.audio('bomb_sfx', 'assets/Audio/click1.wav');
 		this.load.image('bomb_particle', 'assets/Graphics/dirt_02.png');
 		this.load.image('destructible', 'assets/TileMaps/TileSets/Pixel_Top-down_Town_Tileset_v1.0/PNG/native/props/barrel.png');
+		this.load.image('npc')
 	}
 
 	create() {
@@ -75,15 +79,14 @@ export class TestingLevel extends Phaser.Scene {
 		this.loadGates(map);
 		this.loadPressurePlates(map);
 		this.loadDestructibles(map);
+		this.loadNPC(map);
 
 		this.physics.add.collider(this.player, this.gates);
 		this.physics.add.overlap(this.player, this.plates, this.onPlateTouched, null, this);
 		this.physics.add.collider(this.player, this.destructibles, this.onDestructibleHit, null, this);
+		this.physics.add.collider(this.player, this.npcs, this.onNPCInteract, null, this);
 
 		this.events.on("plate_pressed", this.onPlatePressed, this);
-
-		console.log("object layers:", map.objects.map(l => l.name));
-		console.log("gates/plates/destructibles:", this.gates.getLength(), this.plates.getLength(), this.destructibles.getLength());
 	}
 
 	update(time, delta) {
@@ -100,7 +103,6 @@ export class TestingLevel extends Phaser.Scene {
 		if (!layer) return;
 
 		for (const obj of layer.objects) {
-			// Plates and destructibles live on the same layer, so skip them here
 			if (getProp(obj, "pressure_plate", false) || getProp(obj, "destructible", false)) continue;
 
 			const gate = this.gates.create(obj.x + TILE / 2, obj.y - TILE / 2, "gate");
@@ -189,6 +191,10 @@ export class TestingLevel extends Phaser.Scene {
 		this.time.delayedCall(600, () => emitter.destroy());
 
 		block.destroy();
+	}
+
+	onNPCCollide(player, npc) {
+		this.i
 	}
 
 	endGame() {}
