@@ -16,6 +16,7 @@ export class TestingLevel extends Phaser.Scene {
 	preload() {
 		this.load.tilemapTiledJSON('Test-LVL', 'assets/TileMaps/TileSets/test_tilemap.json');
 
+		//These are all just for testing, will need more proper looking art assets
 		this.load.image('testing_level', 'assets/TileMaps/TileSets/scifitiles-sheet.png');
 		this.load.image('gate', 'assets/Graphics/chain.png');
 		this.load.image('pressure_plate', 'assets/TileMaps/TileSets/Pixel_Top-down_Town_Tileset_v1.0/PNG/native/props/stop_sign.png');
