@@ -8,7 +8,7 @@ export class Start extends Phaser.Scene {
     }
 
     preload() {
-        //this.load.image('background', 'assets/Graphics/HomeScreen.png' );
+        this.load.image('background', 'assets/Graphics/IMG_0146.png' );
         this.load.spritesheet("button", "assets/Graphics/UI/button_default.png", {
         frameWidth: 142,
         frameHeight: 28
@@ -52,7 +52,7 @@ export class Start extends Phaser.Scene {
             console.log(`X: ${pointer.x}, Y: ${pointer.y}`);
         });
 
-        this.add.rectangle(640, 360, 1280, 720, 0x00000, 0.12);
+        this.add.rectangle(640, 360, 1280, 720, 0x00000, 0.32);
         //container to animate later
         this.ui = this.add.container(0,0);
 
