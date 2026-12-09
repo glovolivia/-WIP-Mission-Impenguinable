@@ -1,4 +1,5 @@
 import { setupButton } from "./helpers/setupButton.js";
+import { loadGame, hasSave, resetSave } from "./helpers/save.js";
 
 export class Start extends Phaser.Scene {
 
@@ -54,9 +55,22 @@ export class Start extends Phaser.Scene {
         this.ui.add(this.add.text(650, 150, 'Mission Impeguinable', { fontSize: '100px', fontFamily: 'Lilita One', fill: '#FFF', stroke: "#5a9513", strokeThickness: 20 }).setOrigin(0.5).setShadow(10, 10, '#314e0d76', 14));
 
         //buttons
-        this.ui.add(setupButton(this, null, 'Start', 655, 290, 2, 'button', 'pressed', 'TestingLevel', 'click'));
-        this.ui.add(setupButton(this, null, 'Controls', 470, 400, 1.8, 'button', 'pressed', 'Controls', 'click'));
-        this.ui.add(setupButton(this, null, 'Credits', 850, 400, 1.8, 'button', 'pressed', 'Credits', 'click'));
+        if (hasSave()){
+            this.ui.add(setupButton(this, null, 'Continue', 655, 290, 2, 'button', 'pressed', loadGame().currentLevel, 'click'));
+            this.ui.add(setupButton(this, null, 'Controls', 470, 400, 1.8, 'button', 'pressed', 'Controls', 'click'));
+            this.ui.add(setupButton(this, null, 'Credits', 850, 400, 1.8, 'button', 'pressed', 'Credits', 'click'));
+            
+            const reset_button = this.add.text(200, 650, "Reset", { fontSize: "32px", fill: "#FFF" });
+            reset_button.setOrigin(0.5);
+            reset_button.setInteractive({ useHandCursor: true });
+            reset_button.on("pointerdown", () => { resetSave(); location.reload() });
+        }
+        else {
+            this.ui.add(setupButton(this, null, 'Start', 655, 290, 2, 'button', 'pressed', 'TestingLevel', 'click'));
+            this.ui.add(setupButton(this, null, 'Controls', 470, 400, 1.8, 'button', 'pressed', 'Controls', 'click'));
+            this.ui.add(setupButton(this, null, 'Credits', 850, 400, 1.8, 'button', 'pressed', 'Credits', 'click'));
+        }
+        
 
         this.tweens.add({
             targets: this.ui,

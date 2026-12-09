@@ -1,4 +1,5 @@
 import {Player} from "../objects/player.js"
+import { loadGame, hasSave, resetSave } from "./helpers/save.js";
 
 export class Zoo extends Phaser.Scene {
     constructor() {

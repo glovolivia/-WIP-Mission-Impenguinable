@@ -1,7 +1,8 @@
 import {Player} from "../objects/player.js"
+import { loadGame, hasSave, resetSave } from "./helpers/save.js";
 
 const TILE = 32;
-const OBJECT_LAYER = "interactibles"; // must match the object layer name in Tiled
+const OBJECT_LAYER = "interactibles";
 
 function getProp(obj, name, fallback = undefined) {
 	const prop = obj.properties?.find(p => p.name === name);
@@ -194,8 +195,11 @@ export class TestingLevel extends Phaser.Scene {
 	}
 
 	onNPCCollide(player, npc) {
-		this.i
 	}
 
-	endGame() {}
+	endGame() {
+		// Change this so that it completes the level, then goes to the next level in the order
+		completeLevel("TestingLevel", "NextLevelKey");
+		this.scene.start("NextLevelKey");
+	}
 }
