@@ -9,8 +9,10 @@ export class Start extends Phaser.Scene {
 
     preload() {
         //this.load.image('background', 'assets/Graphics/HomeScreen.png' );
-        this.load.image('button', 'assets/Graphics/buttonLong_brown.png');
-        this.load.image('pressed', 'assets/Graphics/buttonLong_brown_pressed.png');
+        this.load.spritesheet("button", "assets/Graphics/UI/button_default.png", {
+        frameWidth: 142,
+        frameHeight: 28
+        });
 
         this.load.image('squareButton', 'assets/Graphics/buttonSquare_brown.png');
         this.load.image('squareButtonPressed', 'assets/Graphics/buttonSquare_brown_pressed.png');
@@ -18,6 +20,8 @@ export class Start extends Phaser.Scene {
         this.load.audio('click', 'assets/Audio/click1.wav');
         this.load.audio('bgMusic', 'assets/Audio/Background Music/crouch-jumping-in-your-walls.ogg');
         //this.load.audio('splash', 'assets/Audio/cannon_miss.ogg');
+
+
 
         //Player images loaded here so they can be accessed from anywhere 
         this.load.spritesheet("Rico", 'assets/Graphics/Penguins/sprPenguinP.png', {
@@ -28,7 +32,7 @@ export class Start extends Phaser.Scene {
             frameWidth: 24,
             frameHeight: 32
         });
-        //this.load.image("player_chill", 'assets/Graphics/frog_rest.png');
+
 
 
 
@@ -58,13 +62,14 @@ export class Start extends Phaser.Scene {
         document.fonts.add(loadFont);
 
         //title
-        this.ui.add(this.add.text(650, 150, 'Mission Impeguinable', { fontSize: '100px', fontFamily: 'Lilita One', fill: '#FFF', stroke: "#5a9513", strokeThickness: 20 }).setOrigin(0.5).setShadow(10, 10, '#314e0d76', 14));
+        this.title = (this.add.text(650, 150, 'Mission Impeguinable', { fontSize: '100px', fontFamily: 'Impact', fill: '#FFF6DA', stroke: "#D77C16", strokeThickness: 6, letterSpacing: 3 }).setOrigin(0.5).setShadow(5, 7, '#71350C', 0, true, true));
 
         //buttons
         if (hasSave()){
-            this.ui.add(setupButton(this, null, 'Continue', 655, 290, 2, 'button', 'pressed', loadGame().currentLevel, 'click'));
-            this.ui.add(setupButton(this, null, 'Controls', 470, 400, 1.8, 'button', 'pressed', 'Controls', 'click'));
-            this.ui.add(setupButton(this, null, 'Credits', 850, 400, 1.8, 'button', 'pressed', 'Credits', 'click'));
+            this.ui.add(setupButton(this, null, 'Continue', 655, 290, 4, ['button', 3], ["button", 2], loadGame().currentLevel, 'click'));
+            this.ui.add(setupButton(this, null, 'Controls', 655, 400, 3.9, ['button', 3], ["button", 2], 'Controls', 'click'));
+            this.ui.add(setupButton(this, null, 'Credits', 655, 500, 3.9, ['button', 3], ["button", 2], 'Credits', 'click'));
+            
             
             const reset_button = this.add.text(200, 650, "Reset", { fontSize: "32px", fill: "#FFF" });
             reset_button.setOrigin(0.5);
@@ -72,18 +77,19 @@ export class Start extends Phaser.Scene {
             reset_button.on("pointerdown", () => { resetSave(); location.reload() });
         }
         else {
-            this.ui.add(setupButton(this, null, 'Start', 655, 290, 2, 'button', 'pressed', 'TestingLevel', 'click'));
-            this.ui.add(setupButton(this, null, 'Controls', 470, 400, 1.8, 'button', 'pressed', 'Controls', 'click'));
-            this.ui.add(setupButton(this, null, 'Credits', 850, 400, 1.8, 'button', 'pressed', 'Credits', 'click'));
+            this.ui.add(setupButton(this, null, 'Start', 655, 290, 4, ['button', 3], ["button", 2], 'TestingLevel', 'click'));
+            this.ui.add(setupButton(this, null, 'Controls', 655, 400, 3.9, ['button', 3], ["button", 2], 'Controls', 'click'));
+            this.ui.add(setupButton(this, null, 'Credits', 655, 500, 3.9, ['button', 3], ["button", 2], 'Credits', 'click'));
         }
         
 
         this.tweens.add({
-            targets: this.ui,
-            y: this.ui.y - 5,
+            targets: this.title,
+            scaleY: 1.1,
             repeat: -1,
             ease: 'Sine.easeInOut',
             yoyo: true,
+            duration: 2000
         });
 
 
