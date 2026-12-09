@@ -7,8 +7,11 @@ export class Credits extends Phaser.Scene {
 
     
     preload() {
-        this.load.image('backgroundCC', 'assets/Graphics/BannerCC.png');
-        this.load.image('close', 'assets/Graphics/iconCross_grey.png');
+        this.load.image('backgroundCC', 'assets/Graphics/IMG_0146.png');
+        this.load.spritesheet('close', 'assets/Graphics/UI/arrowsleft.png', {
+            frameWidth: 24,
+            heightWidth: 24,
+        });
 
     
     }
@@ -24,17 +27,17 @@ export class Credits extends Phaser.Scene {
         this.ui = this.add.container(0,0);
     
             
-        this.backButton = setupButton(this, 'close', false, 50, 45, 0.7, 'squareButton', 'squareButtonPressed', 'Start', 'click');
+        this.backButton = setupButton(this, 'close' , null, 50, 45, 2, ['close', 3], ['close',2], 'Start', 'click');
 
-        this.ui.add(this.add.text(650, 120, "Credits", { fontSize: '128px', fontFamily: 'Trebuchet MS', fill: '#FFF', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
-        this.ui.add(this.add.text(650, 220, "Game Design & Programming", { fontSize: '24px', fontFamily: 'Trebuchet MS', fill: '#FFF', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
-        this.ui.add(this.add.text(650, 280, "Jesse Chung, Wyatt Berson", { fontSize: '48px', fontFamily: 'Trebuchet MS',fill: '#FFF', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
-        this.ui.add(this.add.text(650, 340, "Oliwia Glowczynska", { fontSize: '48px', fontFamily: 'Trebuchet MS',fill: '#FFF', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
-        this.ui.add(this.add.text(650, 420, "Art & UI assets", { fontSize: '24px', fontFamily: 'Trebuchet MS',fill: '#FFF', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
-        this.ui.add(this.add.text(650, 460, "Kenny - kenney.nl", { fontSize: '48px', fontFamily: 'Trebuchet MS',fill: '#FFF', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
-        this.ui.add(this.add.text(650, 540, "Audio", { fontSize: '24px', fontFamily: 'Trebuchet MS',fill: '#FFF', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
-        this.ui.add(this.add.text(650, 580, "opengameart.org", { fontSize: '48px', fontFamily: 'Trebuchet MS',fill: '#FFF', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
-        this.ui.add(this.add.text(650, 640, "kenney.nl", { fontSize: '48px', fontFamily: 'Trebuchet MS',fill: '#FFF', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
+        this.ui.add(this.add.text(650, 120, "Credits", { fontSize: '128px', fontFamily: 'Impact', fill: '#FFF6DA', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
+        this.ui.add(this.add.text(650, 220, "Game Design & Programming", { fontSize: '24px', fontFamily: 'Impact', fill: '#FFF6DA', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
+        this.ui.add(this.add.text(650, 280, "Jesse Chung, Wyatt Berson", { fontSize: '48px', fontFamily: 'Impact',fill: '#FFF6DA', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
+        this.ui.add(this.add.text(650, 340, "Oliwia Glowczynska", { fontSize: '48px', fontFamily: 'Impact',fill: '#FFF6DA', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
+        this.ui.add(this.add.text(650, 420, "Art & UI assets", { fontSize: '24px', fontFamily: 'Impact',fill: '#FFF6DA', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
+        this.ui.add(this.add.text(650, 460, "opengameart.org", { fontSize: '48px', fontFamily: 'Impact',fill: '#FFF6DA', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
+        this.ui.add(this.add.text(650, 540, "Audio", { fontSize: '24px', fontFamily: 'Impact',fill: '#FFF6DA', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
+        this.ui.add(this.add.text(650, 580, "opengameart.org", { fontSize: '48px', fontFamily: 'Impact',fill: '#FFF6DA', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
+        this.ui.add(this.add.text(650, 640, "kenney.nl", { fontSize: '48px', fontFamily: 'Impact',fill: '#FFF6DA', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
 
         this.tweens.add({
             targets: this.ui,

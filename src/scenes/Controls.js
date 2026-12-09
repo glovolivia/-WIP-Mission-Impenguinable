@@ -7,7 +7,7 @@ export class Controls extends Phaser.Scene {
 
     
     preload() {
-        this.load.image('backgroundCC', 'assets/Graphics/BannerCC.png');
+        this.load.image('backgroundCC', 'assets/Graphics/IMG_0146.png');
         this.load.image('close', 'assets/Graphics/iconCross_grey.png');
 
     
@@ -24,21 +24,20 @@ export class Controls extends Phaser.Scene {
         this.ui = this.add.container(0,0);
     
             
-        this.backButton = setupButton(this, 'close', false, 50, 45, 0.7, 'squareButton', 'squareButtonPressed', 'Start', 'click');
+        this.backButton = setupButton(this, 'close' , null, 50, 45, 2, ['close', 3], ['close',2], 'Start', 'click');
 
-        this.ui.add(this.add.text(650, 120, "Controls", { fontSize: '48px', fontFamily: 'Trebuchet MS', fill: '#FFF', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
-        this.ui.add(this.add.text(650, 220, "Move Left : A/Left Arrow", { fontSize: '24px', fontFamily: 'Trebuchet MS', fill: '#FFF', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
-        this.ui.add(this.add.text(650, 280, "Move Right : D/Right Arrow", { fontSize: '24px', fontFamily: 'Trebuchet MS', fill: '#FFF', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
-        this.ui.add(this.add.text(650, 340, "Swim Up : W/Up Arrow", { fontSize: '24px', fontFamily: 'Trebuchet MS', fill: '#FFF', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
-        this.ui.add(this.add.text(650, 400, "Swim Down : S/Down Arrow", { fontSize: '24px', fontFamily: 'Trebuchet MS', fill: '#FFF', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
-        this.ui.add(this.add.text(650, 460, "Jump : Space (Hold to Jump Higher)", { fontSize: '24px', fontFamily: 'Trebuchet MS', fill: '#FFF', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
+        this.ui.add(this.add.text(650, 120, "Controls", { fontSize: '64px', fontFamily: 'Impact', fill: '#FFF6DA', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
+        this.ui.add(this.add.text(650, 220+50, "Move Left : A/Left Arrow", { fontSize: '48px', fontFamily: 'Impact', fill: '#FFF6DA', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
+        this.ui.add(this.add.text(650, 280+50, "Move Right : D/Right Arrow", { fontSize: '48px', fontFamily: 'Impact', fill: '#FFF6DA', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
+        this.ui.add(this.add.text(650, 340+50, "Move Up : W/Up Arrow", { fontSize: '48px', fontFamily: 'Impact', fill: '#FFF6DA', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
+        this.ui.add(this.add.text(650, 400+50, "Move Down : S/Down Arrow", { fontSize: '48px', fontFamily: 'Impact', fill: '#FFF6DA', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
+        //this.ui.add(this.add.text(650, 460, "Jump : Space (Hold to Jump Higher)", { fontSize: '24px', fontFamily: 'Impact', fill: '#FFF6DA', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
 
         this.tweens.add({
             targets: this.ui,
             repeat: -1,
             yoyo: true,
-            y: -5,
-            duration: 12000,
+            y: -3,
             ease: 'Sine.easeInOut',
         });
     }
