@@ -1,4 +1,7 @@
 import {Player} from "../objects/player.js"
+import { Kowalski } from "../objects/kowalski.js"
+import { Rico } from "../objects/rico.js"
+
 
 const TILE = 32;
 const OBJECT_LAYER = "interactibles"; // must match the object layer name in Tiled
@@ -40,11 +43,20 @@ export class TestingLevel extends Phaser.Scene {
 		//this.platforms = map.createLayer('Obstacle', tileSets, 0, 0);
 		//this.platforms.setCollisionByExclusion([-1]);
 
-		this.player = new Player(this, 0, 0);
+		this.player = new Kowalski(this, 0, 0);
+		this.playerRico = new Rico(this, 50, 50);
+		//Imma say Rico = false | Kowalski = true;
+		this.playingKowalski = true;
+		this.swap =  this.input.keyboard.addKey("E");
+
 		this.physics.add.collider(this.player, this.platforms);
+		this.physics.add.collider(this.playerRico, this.platforms);
 		this.player.setDepth(2);
+		this.playerRico.setDepth(2);
 		this.player.waterLayer = this.waterLayer;
+		this.playerRico.waterLayer = this.waterLayer;
 		this.player.groundLayer = this.platforms;
+		this.playerRico.groundLayer = this.platforms;
 		this.physics.world.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
 		this.cameras.main.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
 		this.cameras.main.startFollow(this.player);
@@ -77,8 +89,11 @@ export class TestingLevel extends Phaser.Scene {
 		this.loadDestructibles(map);
 
 		this.physics.add.collider(this.player, this.gates);
+		this.physics.add.collider(this.playerRico, this.gates);
 		this.physics.add.overlap(this.player, this.plates, this.onPlateTouched, null, this);
+		this.physics.add.overlap(this.playerRico, this.plates, this.onPlateTouched, null, this);
 		this.physics.add.collider(this.player, this.destructibles, this.onDestructibleHit, null, this);
+		this.physics.add.collider(this.playerRico, this.destructibles, this.onDestructibleHit, null, this);
 
 		this.events.on("plate_pressed", this.onPlatePressed, this);
 
@@ -86,14 +101,34 @@ export class TestingLevel extends Phaser.Scene {
 		console.log("gates/plates/destructibles:", this.gates.getLength(), this.plates.getLength(), this.destructibles.getLength());
 	}
 
+	switchPlayer() {
+		if (this.playingKowalski) {
+			this.playingKowalski = false;
+			this.player.setVelocity(0);
+			console.log('kowalski');
+		} else {
+			this.playingKowalski = true;
+			this.playerRico.setVelocity(0);
+			console.log('Rico');
+		}
+	}
+
 	update(time, delta) {
-		this.player.update(time, delta);
+		if(this.playingKowalski) {
+			this.player.update();
+		} else {
+			this.playerRico.update();
+		}
+		if (Phaser.Input.Keyboard.JustDown(this.swap)) {
+			this.switchPlayer();
+		}
 
 		this.physics.world.overlap(this.player, this.finish, (p, f) => {
 			//play win sfx
 			this.endGame();
 		});
 	}
+
 
 	loadGates(map) {
 		const layer = map.getObjectLayer(OBJECT_LAYER);

@@ -19,8 +19,14 @@ export class Start extends Phaser.Scene {
         //this.load.audio('splash', 'assets/Audio/cannon_miss.ogg');
 
         //Player images loaded here so they can be accessed from anywhere 
-        //this.load.image("player", 'assets/Graphics/frog_idle.png');
-        //this.load.image("player_jump", 'assets/Graphics/frog_jump.png');
+        this.load.spritesheet("Rico", 'assets/Graphics/Penguins/sprPenguinP.png', {
+            frameWidth: 32,
+            frameHeight: 32
+        });
+        this.load.spritesheet("Kowalski", 'assets/Graphics/Penguins/Rowalski.png', {
+            frameWidth: 24,
+            frameHeight: 32
+        });
         //this.load.image("player_chill", 'assets/Graphics/frog_rest.png');
 
 
