@@ -221,6 +221,25 @@
                  "width":32,
                  "x":1024,
                  "y":512
+                }, 
+                {
+                 "gid":73,
+                 "height":32,
+                 "id":10,
+                 "name":"",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"dialogue",
+                         "type":"string",
+                         "value":"This is a test and also to see how this looks with a decently long line of text. \n checking if new line works here or if its weird. \n Oliwia should play magic with Wyatt and Jesse - Markus"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":32,
+                 "x":640,
+                 "y":512
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -229,7 +248,7 @@
          "y":0
         }],
  "nextlayerid":4,
- "nextobjectid":6,
+ "nextobjectid":11,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",

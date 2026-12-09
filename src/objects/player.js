@@ -5,6 +5,8 @@ export class Player extends Phaser.Physics.Arcade.Sprite{
 		scene.physics.add.existing(this);
 
 		this.setCollideWorldBounds(true);
+        this.setMaxVelocity(400,400);
+        this.setDrag(300, 300);
         
         this.hasBomb = true;
         this.hasKey = false;
@@ -29,10 +31,11 @@ export class Player extends Phaser.Physics.Arcade.Sprite{
         const right = this.cursor.right.isDown || this.right.isDown
         const left = this.cursor.left.isDown || this.left.isDown
 
-        if (up) {this.setVelocityY(-100)}
-        if (down) {this.setVelocityY(100)}
-        if (right) {this.setVelocityX(100)}
-        if (left) {this.setVelocityX(-100)}
+        this.setAcceleration(0, 0);
+        if (up) {this.setAccelerationY(-200)}
+        if (down) {this.setAccelerationY(200)}
+        if (right) {this.setAccelerationX(200)}
+        if (left) {this.setAccelerationX(-200)}
         if (!up && !down && !right && !left) {this.setVelocity(0,0)}
 
     }

@@ -1,5 +1,5 @@
 import {Player} from "../objects/player.js"
-import { loadGame, hasSave, resetSave } from "./helpers/save.js";
+import { completeLevel } from "./helpers/save.js";
 
 const TILE = 32;
 const OBJECT_LAYER = "interactibles";
@@ -28,7 +28,10 @@ export class TestingLevel extends Phaser.Scene {
 		this.load.audio('bomb_sfx', 'assets/Audio/click1.wav');
 		this.load.image('bomb_particle', 'assets/Graphics/dirt_02.png');
 		this.load.image('destructible', 'assets/TileMaps/TileSets/Pixel_Top-down_Town_Tileset_v1.0/PNG/native/props/barrel.png');
-		this.load.image('npc')
+		this.load.spritesheet('npc', 'assets/Graphics/Penguins/sprPenguinP.png', {
+			frameWidth: 32,
+			frameHeight: 32
+		});
 	}
 
 	create() {
@@ -46,10 +49,9 @@ export class TestingLevel extends Phaser.Scene {
 		//this.platforms.setCollisionByExclusion([-1]);
 
 		this.player = new Player(this, 0, 0);
-		this.physics.add.collider(this.player, this.platforms);
+		//this.physics.add.collider(this.player, this.platforms);
 		this.player.setDepth(2);
-		this.player.waterLayer = this.waterLayer;
-		this.player.groundLayer = this.platforms;
+		//this.player.groundLayer = this.platforms;
 		this.physics.world.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
 		this.cameras.main.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
 		this.cameras.main.startFollow(this.player);
@@ -76,18 +78,24 @@ export class TestingLevel extends Phaser.Scene {
 		this.gates = this.physics.add.staticGroup();
 		this.plates = this.physics.add.staticGroup();
 		this.destructibles = this.physics.add.staticGroup();
+		this.npcs = this.physics.add.staticGroup();
 
 		this.loadGates(map);
 		this.loadPressurePlates(map);
 		this.loadDestructibles(map);
-		this.loadNPC(map);
+		this.loadNpc(map);
 
 		this.physics.add.collider(this.player, this.gates);
 		this.physics.add.overlap(this.player, this.plates, this.onPlateTouched, null, this);
 		this.physics.add.collider(this.player, this.destructibles, this.onDestructibleHit, null, this);
-		this.physics.add.collider(this.player, this.npcs, this.onNPCInteract, null, this);
+		this.physics.add.collider(this.player, this.npcs, this.onNPCCollide, null, this);
 
 		this.events.on("plate_pressed", this.onPlatePressed, this);
+
+		this.dialogue_label = this.add.text(0, 0, 'no dialogue', { fontSize: '32px', fill: '#FFF' });
+        this.dialogue_label.setScrollFactor(0);
+        this.dialogue_label.setDepth(100);
+		this.dialogue_label.setVisible(false);
 	}
 
 	update(time, delta) {
@@ -104,7 +112,7 @@ export class TestingLevel extends Phaser.Scene {
 		if (!layer) return;
 
 		for (const obj of layer.objects) {
-			if (getProp(obj, "pressure_plate", false) || getProp(obj, "destructible", false)) continue;
+			if (!getProp(obj, "activated", false)) continue;
 
 			const gate = this.gates.create(obj.x + TILE / 2, obj.y - TILE / 2, "gate");
 			gate.index = getProp(obj, "index", 0);
@@ -146,6 +154,22 @@ export class TestingLevel extends Phaser.Scene {
 			block.setDepth(20);
 			block.setDisplaySize(TILE, TILE);
 			block.refreshBody();
+		}
+	}
+
+	loadNpc(map) {
+		const layer = map.getObjectLayer(OBJECT_LAYER);
+		if (!layer) return;
+
+		for (const obj of layer.objects) {
+			const dialogue = getProp(obj, "dialogue", null);
+        	if (!dialogue) continue;
+
+			const npc = this.npcs.create(obj.x + TILE / 2, obj.y - TILE / 2, 'npc', 0);
+			npc.setDepth(20);
+			npc.setDisplaySize(TILE, TILE);
+			npc.refreshBody();
+			npc.dialogue = dialogue;
 		}
 	}
 
@@ -195,6 +219,10 @@ export class TestingLevel extends Phaser.Scene {
 	}
 
 	onNPCCollide(player, npc) {
+		if (this.dialogue_label.visible && this.dialogue_label.text === npc.dialogue){return;};
+		this.dialogue_label.setText(npc.dialogue);
+		this.dialogue_label.setVisible(true);
+		this.time.delayedCall(2000, () => { this.dialogue_label.setVisible(false); });
 	}
 
 	endGame() {
