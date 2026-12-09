@@ -53,7 +53,7 @@ export class TestingLevel extends Phaser.Scene {
 
 		this.player = new Kowalski(this, 0, 0);
 		this.playerRico = new Rico(this, 50, 50);
-		//Imma say Rico = false | Kowalski = true;
+		//Imma say Rico = true | Kowalski = false;
 		this.playingKowalski = true;
 		this.swap =  this.input.keyboard.addKey("E");
 
@@ -116,10 +116,12 @@ export class TestingLevel extends Phaser.Scene {
 
 	switchPlayer() {
 		if (this.playingKowalski) {
+			this.cameras.main.startFollow(this.playerRico);
 			this.playingKowalski = false;
 			this.player.setVelocity(0);
 			console.log('kowalski');
 		} else {
+			this.cameras.main.startFollow(this.player);
 			this.playingKowalski = true;
 			this.playerRico.setVelocity(0);
 			console.log('Rico');

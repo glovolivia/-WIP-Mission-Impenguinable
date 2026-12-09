@@ -31,12 +31,21 @@ export class Player extends Phaser.Physics.Arcade.Sprite{
         const right = this.cursor.right.isDown || this.right.isDown
         const left = this.cursor.left.isDown || this.left.isDown
 
-        this.setAcceleration(0, 0);
-        if (up) {this.setAccelerationY(-200)}
-        if (down) {this.setAccelerationY(200)}
-        if (right) {this.setAccelerationX(200)}
-        if (left) {this.setAccelerationX(-200)}
-        if (!up && !down && !right && !left) {this.setVelocity(0,0)}
+
+        //temp movement code so its quick for testing
+        this.setVelocity(0, 0);
+        if(up) { this.setVelocityY(-300)}
+        else if(down) {this.setVelocityY(300)}
+        else if(right) {this.setVelocityX(300)}
+        else if(left) {this.setVelocityX(-300)}
+        else {this.setVelocity(0, 0)}
+
+        // this.setAcceleration(0, 0);
+        // if (up) {this.setAccelerationY(-200)}
+        // if (down) {this.setAccelerationY(200)}
+        // if (right) {this.setAccelerationX(200)}
+        // if (left) {this.setAccelerationX(-200)}
+        // if (!up && !down && !right && !left) {this.setVelocity(0,0)}
 
     }
 }
