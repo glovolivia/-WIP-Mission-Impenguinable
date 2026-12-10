@@ -3,6 +3,7 @@ import { Credits } from './scenes/Credits.js';
 import { Controls } from './scenes/Controls.js';
 import { LevelSelector } from './scenes/Level_Selector.js';
 import { Zoo } from './scenes/Zoo.js';
+import { Beach } from './scenes/Beach.js';
 import { Lab } from './scenes/Lab.js';
 import { TestingLevel } from './scenes/TestingLevel.js';
 
@@ -16,7 +17,7 @@ const config = {
     backgroundColor: '#000000',
     pixelArt: true,
     scene: [
-        Start, Credits, Controls, LevelSelector, Zoo, TestingLevel, Lab
+        Start, Credits, Controls, LevelSelector, Zoo, TestingLevel, Lab, Beach
     ],
     scale: {
         mode: Phaser.Scale.FIT,

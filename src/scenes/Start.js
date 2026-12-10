@@ -77,7 +77,7 @@ export class Start extends Phaser.Scene {
             reset_button.on("pointerdown", () => { resetSave(); location.reload() });
         }
         else {
-            this.ui.add(setupButton(this, null, 'Start', 655, 290, 4, ['button', 3], ["button", 2], 'TestingLevel', 'click'));
+            this.ui.add(setupButton(this, null, 'Start', 655, 290, 4, ['button', 3], ["button", 2], 'Beach', 'click'));
             this.ui.add(setupButton(this, null, 'Controls', 655, 400, 3.9, ['button', 3], ["button", 2], 'Controls', 'click'));
             this.ui.add(setupButton(this, null, 'Credits', 655, 500, 3.9, ['button', 3], ["button", 2], 'Credits', 'click'));
         }

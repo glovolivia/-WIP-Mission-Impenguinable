@@ -7,6 +7,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite{
 		this.setCollideWorldBounds(true);
         this.setMaxVelocity(400,400);
         this.setDrag(300, 300);
+        this.speed = 300
         
         this.hasBomb = true;
         this.hasKey = false;
@@ -34,11 +35,10 @@ export class Player extends Phaser.Physics.Arcade.Sprite{
 
         //temp movement code so its quick for testing
         this.setVelocity(0, 0);
-        if(up) { this.setVelocityY(-300)}
-        else if(down) {this.setVelocityY(300)}
-        else if(right) {this.setVelocityX(300)}
-        else if(left) {this.setVelocityX(-300)}
-        else {this.setVelocity(0, 0)}
+        if(up) { this.setVelocityY(-this.speed)}
+        if(down) {this.setVelocityY(this.speed)}
+        if(right) {this.setVelocityX(this.speed)}
+        if(left) {this.setVelocityX(-this.speed)}
 
         // this.setAcceleration(0, 0);
         // if (up) {this.setAccelerationY(-200)}
