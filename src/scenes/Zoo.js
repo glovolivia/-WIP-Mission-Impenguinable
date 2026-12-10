@@ -91,8 +91,13 @@ export class Zoo extends Phaser.Scene {
 
 		this.player = new Kowalski(this, 450, 385);
         this.player.setScale(0.5);
+		this.player.speed = 150;
+		this.player.refreshBody();
+		this.player.setMaxVelocity(200,200);
 		this.playerRico = new Rico(this, 465, 380);
         this.playerRico.setScale(0.5);
+		this.playerRico.speed = 150;
+		this.playerRico.refreshBody();
 		//Imma say Rico = true | Kowalski = false;
 		this.playingKowalski = true;
 		this.swap =  this.input.keyboard.addKey("E");
@@ -343,7 +348,7 @@ export class Zoo extends Phaser.Scene {
 		this.dialogue_label.setText(npc.dialogue);
 		this.placeDialogue();
 		this.dialogue_label.setVisible(true);
-		this.time.delayedCall(2000, () => { this.dialogue_label.setVisible(false); });
+		this.time.delayedCall(3000, () => { this.dialogue_label.setVisible(false); });
 	}
 
 	placeDialogue() {
@@ -355,8 +360,7 @@ export class Zoo extends Phaser.Scene {
 	}
 
 	endGame() {
-		// Change this so that it completes the level, then goes to the next level in the order
-		//completeLevel("Lab", "Credits");
-		this.scene.start("longBeach");
+		completeLevel("Zoo", "Beach");
+		this.scene.start("Beach");
 	}
 }
