@@ -44,7 +44,7 @@ export class Zoo extends Phaser.Scene {
 		this.load.audio('bomb_sfx', 'assets/Audio/click1.wav');
 		this.load.image('bomb_particle', 'assets/Graphics/dirt_02.png');
 		this.load.image('destructible', 'assets/TileMaps/TileSets/Pixel_Top-down_Town_Tileset_v1.0/PNG/native/props/barrel.png');
-		this.load.spritesheet('npc', 'assets/Graphics/Winter Birds.png', {
+		this.load.spritesheet('npc1', 'assets/Graphics/Winter Birds.png', {
 			frameWidth: 16,
 			frameHeight: 16
 		});
@@ -288,7 +288,7 @@ export class Zoo extends Phaser.Scene {
 			const dialogue = getProp(obj, "dialogue", null);
         	if (!dialogue) continue;
 
-			const npc = this.npcs.create(obj.x + TILE / 2, obj.y - TILE / 2, 'npc', 0);
+			const npc = this.npcs.create(obj.x + TILE / 2, obj.y - TILE / 2, 'npc1', 0);
 			npc.setDepth(20);
 			npc.setDisplaySize(TILE, TILE);
 			npc.refreshBody();
