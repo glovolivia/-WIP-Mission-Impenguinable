@@ -22,6 +22,10 @@ export class Lab extends Phaser.Scene {
 			frameWidth: 32,
 			frameHeight: 32
 		});
+		this.load.spritesheet('penguins', 'assets/Graphics/Penguins/penguin_edit.png', {
+			frameWidth: 32,
+			frameHeight: 32
+		});
 
 		//These are all just for testing, will need more proper looking art assets
 		this.load.image('finish_line', 'assets/Graphics/window.png')
@@ -40,13 +44,15 @@ export class Lab extends Phaser.Scene {
 	create() {
 		const map = this.make.tilemap({ key: 'Lab-LVL' });
 		const tileSets = [
-			map.addTilesetImage('scifitiles-sheet', 'lab')
+			map.addTilesetImage('scifitiles-sheet', 'lab'),
+			map.addTilesetImage('penguin-sheet', 'penguins')
 		];
 
 		this.backgroundLayer = map.createLayer('Background', tileSets, 0, 0);
 		this.backgroundLayer.setCullPadding(3, 3); //fix odd tile rendering
 		//map.createLayer('PlatformDecorBehind', tileSets, 0, 0);
-		//map.createLayer('PlatformDecor', tileSets, 0, 0);
+		map.createLayer('PlatformDecor', tileSets, 0, 0);
+		//map.createLayer('Slides', tileSets, 0, 0);
 		this.platforms = map.createLayer('Obstacle', tileSets, 0, 0);
 		this.platforms.setCollisionByExclusion([-1]);
 
@@ -288,7 +294,7 @@ export class Lab extends Phaser.Scene {
 	}
 
 	endGame() {
-		completeLevel("Zoo", "Lab");
-		this.scene.start("Lab");
+		completeLevel("Lab", "End");
+		this.scene.start("End");
 	}
 }
