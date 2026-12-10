@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="50" height="50" tilewidth="32" tileheight="32" infinite="0" nextlayerid="5" nextobjectid="60">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="50" height="50" tilewidth="32" tileheight="32" infinite="0" nextlayerid="6" nextobjectid="65">
  <editorsettings>
   <export target="Lab.json" format="json"/>
  </editorsettings>
@@ -29,7 +29,7 @@
 21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,
 21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,
 21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,
-21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,3,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,
+21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,63,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,
 21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,
 21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,
 21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,
@@ -134,11 +134,9 @@
     <property name="destructible" type="bool" value="true"/>
    </properties>
   </object>
-  <object id="10" gid="73" x="608" y="288" width="32" height="32">
+  <object id="10" gid="73" x="640" y="384" width="32" height="32">
    <properties>
-    <property name="dialogue">This is a test and also to see how this looks with a decently long line of text. 
- checking if new line works here or if its weird. 
- Oliwia should play magic with Wyatt and Jesse - Markus</property>
+    <property name="dialogue" value="Quick! you gotta get into the countdown room and stop the Professor!"/>
    </properties>
   </object>
   <object id="13" gid="4" x="768" y="768" width="32" height="32">
@@ -375,6 +373,26 @@
   <object id="59" gid="74" x="736" y="800" width="32" height="32">
    <properties>
     <property name="destructible" type="bool" value="true"/>
+   </properties>
+  </object>
+  <object id="60" gid="74" x="992" y="704" width="32" height="32">
+   <properties>
+    <property name="destructible" type="bool" value="true"/>
+   </properties>
+  </object>
+  <object id="61" gid="74" x="1024" y="704" width="32" height="32">
+   <properties>
+    <property name="destructible" type="bool" value="true"/>
+   </properties>
+  </object>
+  <object id="62" gid="74" x="1056" y="704" width="32" height="32">
+   <properties>
+    <property name="destructible" type="bool" value="true"/>
+   </properties>
+  </object>
+  <object id="64" gid="44" x="800" y="704" width="32" height="32">
+   <properties>
+    <property name="goal" type="bool" value="true"/>
    </properties>
   </object>
  </objectgroup>

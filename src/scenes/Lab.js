@@ -90,11 +90,13 @@ export class Lab extends Phaser.Scene {
 		}
 
 		this.gates = this.physics.add.staticGroup();
+		this.goals = this.physics.add.staticGroup();
 		this.plates = this.physics.add.staticGroup();
 		this.destructibles = this.physics.add.staticGroup();
 		this.npcs = this.physics.add.staticGroup();
 
 		this.loadGates(map);
+		this.loadGoal(map);
 		this.loadPressurePlates(map);
 		this.loadDestructibles(map);
 		this.loadNpc(map);
@@ -139,7 +141,7 @@ export class Lab extends Phaser.Scene {
 			this.switchPlayer();
 		}
 
-		this.physics.world.overlap(this.player, this.finish, (p, f) => {
+		this.physics.world.overlap(this.player, this.goals, (p, f) => {
 			//play win sfx
 			this.endGame();
 		});
@@ -163,6 +165,20 @@ export class Lab extends Phaser.Scene {
 			if (!gate.activated) {
 				this.deactivateGate(gate);
 			}
+		}
+	}
+
+	loadGoal(map) {
+		const layer = map.getObjectLayer(OBJECT_LAYER);
+		if (!layer) return;
+
+		for (const obj of layer.objects) {
+			if (!getProp(obj, "goal", false)) continue;
+
+			const goal = this.goals.create(obj.x + TILE / 2, obj.y - TILE / 2, "finish_line");
+			goal.setDepth(20);
+			goal.setDisplaySize(TILE, TILE);
+			goal.refreshBody();
 		}
 	}
 
@@ -267,7 +283,7 @@ export class Lab extends Phaser.Scene {
 
 	endGame() {
 		// Change this so that it completes the level, then goes to the next level in the order
-		completeLevel("Lab", "NextLevelKey");
-		this.scene.start("NextLevelKey");
+		//completeLevel("Lab", "Credits");
+		this.scene.start("Credits");
 	}
 }
