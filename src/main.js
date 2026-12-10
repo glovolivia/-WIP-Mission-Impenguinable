@@ -20,7 +20,7 @@ const config = {
     antialias: false,
     roundPixels: true,
     scene: [
-        Start, Credits, Controls, Zoo, TestingLevel, Lab, Beach, End,
+        Start, Credits, Controls, Zoo, TestingLevel, Lab, Beach, End, LevelSelector
     ],
     scale: {
         mode: Phaser.Scale.FIT,
