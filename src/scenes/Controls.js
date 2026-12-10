@@ -29,11 +29,12 @@ export class Controls extends Phaser.Scene {
         this.backButton = setupButton(this, 'close' , null, 50, 45, 2, ['close', 3], ['close',2], 'Start', 'click');
 
         this.ui.add(this.add.text(650, 120, "Controls", { fontSize: '64px', fontFamily: 'Impact', fill: '#FFF6DA', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
-        this.ui.add(this.add.text(650, 220+50, "Move Left : A/Left Arrow", { fontSize: '48px', fontFamily: 'Impact', fill: '#FFF6DA', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
-        this.ui.add(this.add.text(650, 280+50, "Move Right : D/Right Arrow", { fontSize: '48px', fontFamily: 'Impact', fill: '#FFF6DA', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
-        this.ui.add(this.add.text(650, 340+50, "Move Up : W/Up Arrow", { fontSize: '48px', fontFamily: 'Impact', fill: '#FFF6DA', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
-        this.ui.add(this.add.text(650, 400+50, "Move Down : S/Down Arrow", { fontSize: '48px', fontFamily: 'Impact', fill: '#FFF6DA', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
-        this.ui.add(this.add.text(650, 460+70, "You can interact with various objects \n(Exploding Barrels as Pico and Activating Gates as Powalski) \nby running into them.", { fontSize: '24px', fontFamily: 'Impact', fill: '#FFF6DA', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
+        this.ui.add(this.add.text(650, 230, "Move Left : A/Left Arrow", { fontSize: '48px', fontFamily: 'Impact', fill: '#FFF6DA', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
+        this.ui.add(this.add.text(650, 290, "Move Right : D/Right Arrow", { fontSize: '48px', fontFamily: 'Impact', fill: '#FFF6DA', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
+        this.ui.add(this.add.text(650, 350, "Move Up : W/Up Arrow", { fontSize: '48px', fontFamily: 'Impact', fill: '#FFF6DA', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
+        this.ui.add(this.add.text(650, 410, "Move Down : S/Down Arrow", { fontSize: '48px', fontFamily: 'Impact', fill: '#FFF6DA', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
+        this.ui.add(this.add.text(650, 470, "Switch Characters : E", { fontSize: '48px', fontFamily: 'Impact', fill: '#FFF6DA', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
+        this.ui.add(this.add.text(650, 570, "You can interact with various objects \n(Exploding Barrels as Rico and Activating Gates as Kowalski) \nby running into them.", { fontSize: '24px', fontFamily: 'Impact', fill: '#FFF6DA', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
 
         this.tweens.add({
             targets: this.ui,
