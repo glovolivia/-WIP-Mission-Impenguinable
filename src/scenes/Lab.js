@@ -1,4 +1,3 @@
-import {Player} from "../objects/player.js"
 import { completeLevel } from "./helpers/save.js";
 import { Kowalski } from "../objects/kowalski.js"
 import { Rico } from "../objects/rico.js"
@@ -23,6 +22,10 @@ export class Lab extends Phaser.Scene {
 			frameWidth: 32,
 			frameHeight: 32
 		});
+		this.load.spritesheet('penguins', 'assets/Graphics/Penguins/penguin_edit.png', {
+			frameWidth: 32,
+			frameHeight: 32
+		});
 
 		//These are all just for testing, will need more proper looking art assets
 		this.load.image('finish_line', 'assets/Graphics/window.png')
@@ -41,29 +44,29 @@ export class Lab extends Phaser.Scene {
 	create() {
 		const map = this.make.tilemap({ key: 'Lab-LVL' });
 		const tileSets = [
-			map.addTilesetImage('scifitiles-sheet', 'lab')
+			map.addTilesetImage('scifitiles-sheet', 'lab'),
+			map.addTilesetImage('penguin-sheet', 'penguins')
 		];
 
 		this.backgroundLayer = map.createLayer('Background', tileSets, 0, 0);
 		this.backgroundLayer.setCullPadding(3, 3); //fix odd tile rendering
 		//map.createLayer('PlatformDecorBehind', tileSets, 0, 0);
-		//map.createLayer('PlatformDecor', tileSets, 0, 0);
+		map.createLayer('PlatformDecor', tileSets, 0, 0);
 		//map.createLayer('Slides', tileSets, 0, 0);
 		this.platforms = map.createLayer('Obstacle', tileSets, 0, 0);
 		this.platforms.setCollisionByExclusion([-1]);
 
+		
 		this.player = new Kowalski(this, 1150, 275);
 		this.playerRico = new Rico(this, 1150, 380);
-		//Imma say Rico = true | Kowalski = false;
-		this.playingKowalski = true;
-		this.swap =  this.input.keyboard.addKey("E");
+		this.playingKowalski = true; //When you are playing as Rico, this is false
+		this.swap = this.input.keyboard.addKey("E");
+
 
 		this.physics.add.collider(this.player, this.platforms);
 		this.physics.add.collider(this.playerRico, this.platforms);
 		this.player.setDepth(2);
 		this.playerRico.setDepth(2);
-		this.player.waterLayer = this.waterLayer;
-		this.playerRico.waterLayer = this.waterLayer;
 		this.player.groundLayer = this.platforms;
 		this.playerRico.groundLayer = this.platforms;
 		this.physics.world.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
@@ -85,8 +88,6 @@ export class Lab extends Phaser.Scene {
 						finish_line.setVisible(false);
 						this.finish.add(finish_line);
 					}
-
-					//Add things here if we want to have collectibles like keys and such
 				}
 			}
 		}
@@ -106,10 +107,9 @@ export class Lab extends Phaser.Scene {
 		this.physics.add.collider(this.player, this.gates);
 		this.physics.add.collider(this.playerRico, this.gates);
 		this.physics.add.overlap(this.player, this.plates, this.onPlateTouched, null, this);
-		//this.physics.add.overlap(this.playerRico, this.plates, this.onPlateTouched, null, this);
-		this.physics.add.collider(this.player, this.destructibles, this.onDestructibleHit, null, this);
-		this.physics.add.collider(this.player, this.npcs, this.onNPCCollide, null, this);
 		this.physics.add.collider(this.playerRico, this.destructibles, this.onDestructibleHit, null, this);
+		this.physics.add.collider(this.player, this.destructibles);
+		this.physics.add.collider(this.player, this.npcs, this.onNPCCollide, null, this);
 
 		this.events.on("plate_pressed", this.onPlatePressed, this);
 
@@ -294,8 +294,7 @@ export class Lab extends Phaser.Scene {
 	}
 
 	endGame() {
-		// Change this so that it completes the level, then goes to the next level in the order
-		//completeLevel("Lab", "Credits");
-		this.scene.start("Credits");
+		completeLevel("Lab", "End");
+		this.scene.start("End");
 	}
 }

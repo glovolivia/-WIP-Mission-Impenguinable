@@ -1,3 +1,6 @@
+const SAVE_KEY = "MI_SAVE";
+const SAVE_VERSION = 1;
+
 function defaultSave() {
 	return {
 		version: SAVE_VERSION,
