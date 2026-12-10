@@ -37,8 +37,8 @@ export class Credits extends Phaser.Scene {
         this.ui.add(this.add.text(650, 460, "opengameart.org", { fontSize: '48px', fontFamily: 'Impact',fill: '#FFF6DA', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
         this.ui.add(this.add.text(650, 540, "Audio", { fontSize: '24px', fontFamily: 'Impact',fill: '#FFF6DA', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
         this.ui.add(this.add.text(650, 580, "opengameart.org", { fontSize: '48px', fontFamily: 'Impact',fill: '#FFF6DA', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
-        this.ui.add(this.add.text(650, 640, "kenney.nl", { fontSize: '48px', fontFamily: 'Impact',fill: '#FFF6DA', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
-        this.ui.add(this.add.text(650, 700, "Kanpelle (on itch.io)", { fontSize: '48px', fontFamily: 'Impact',fill: '#FFF6DA', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
+        //this.ui.add(this.add.text(650, 640, "kenney.nl", { fontSize: '48px', fontFamily: 'Impact',fill: '#FFF6DA', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
+        this.ui.add(this.add.text(650, 640, "Kanpelle (on itch.io)", { fontSize: '48px', fontFamily: 'Impact',fill: '#FFF6DA', align: "center", stroke: "#070706d9", strokeThickness: 3 }).setOrigin(0.5).setShadow(3, 3, '#667580', 4));
 
         this.tweens.add({
             targets: this.ui,
