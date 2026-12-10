@@ -35,7 +35,7 @@ export class Lab extends Phaser.Scene {
 		this.load.audio('bomb_sfx', 'assets/Audio/click1.wav');
 		this.load.image('bomb_particle', 'assets/Graphics/dirt_02.png');
 		this.load.image('destructible', 'assets/TileMaps/TileSets/Pixel_Top-down_Town_Tileset_v1.0/PNG/native/props/barrel.png');
-		this.load.spritesheet('npc', 'assets/Graphics/Penguins/sprPenguinP.png', {
+		this.load.spritesheet('npcSaved', 'assets/Graphics/Penguins/sprPenguinP.png', {
 			frameWidth: 32,
 			frameHeight: 32
 		});
@@ -240,7 +240,7 @@ export class Lab extends Phaser.Scene {
 			const dialogue = getProp(obj, "dialogue", null);
         	if (!dialogue) continue;
 
-			const npc = this.npcs.create(obj.x + TILE / 2, obj.y - TILE / 2, 'npc', 0);
+			const npc = this.npcs.create(obj.x + TILE / 2, obj.y - TILE / 2, 'npcSaved', 0);
 			npc.setDepth(20);
 			npc.setDisplaySize(TILE, TILE);
 			npc.refreshBody();
