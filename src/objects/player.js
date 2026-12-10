@@ -94,6 +94,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite{
         }
         else if(right) {
             this.setVelocityX(this.speed);
+            this.setFlipX(false);
             this.play(`walk-right-${this.character}`, true);
         }
         else if(left) {
