@@ -281,7 +281,7 @@ export class Beach extends Phaser.Scene {
 		this.dialogue_label.setText(npc.dialogue);
 		this.placeDialogue();	
 		this.dialogue_label.setVisible(true);
-		this.time.delayedCall(2000, () => { this.dialogue_label.setVisible(false); });
+		this.time.delayedCall(3000, () => { this.dialogue_label.setVisible(false); });
 	}
 
 	placeDialogue() {

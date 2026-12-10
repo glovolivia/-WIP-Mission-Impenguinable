@@ -113,8 +113,16 @@ export class Lab extends Phaser.Scene {
 
 		this.events.on("plate_pressed", this.onPlatePressed, this);
 
-		this.dialogue_label = this.add.text(0, 0, 'no dialogue', { fontSize: '32px', fill: '#FFF' });
+		const cam = this.cameras.main;
+		this.dialogue_label = this.add.text(0, 0, 'no dialogue', {
+			fontSize: '20px',
+			fill: '#FFF',
+			backgroundColor: '#000000aa',
+			padding: { x: 8, y: 6	 },
+			wordWrap: { width: (cam.width - 40) * cam.zoom }
+		});
         this.dialogue_label.setScrollFactor(0);
+		this.dialogue_label.setScale(1 / cam.zoom);
         this.dialogue_label.setDepth(100);
 		this.dialogue_label.setVisible(false);
 	}
@@ -289,8 +297,17 @@ export class Lab extends Phaser.Scene {
 	onNPCCollide(player, npc) {
 		if (this.dialogue_label.visible && this.dialogue_label.text === npc.dialogue){return;};
 		this.dialogue_label.setText(npc.dialogue);
+		this.placeDialogue();
 		this.dialogue_label.setVisible(true);
 		this.time.delayedCall(2000, () => { this.dialogue_label.setVisible(false); });
+	}
+
+	placeDialogue() {
+		const cam = this.cameras.main;
+		const label = this.dialogue_label;
+		const left = cam.width * (1 - 1 / cam.zoom) / 2;
+		const bottom = cam.height * (1 + 1 / cam.zoom) / 2;
+		label.setPosition(left + 20 / cam.zoom, bottom - label.displayHeight - 20 / cam.zoom);
 	}
 
 	endGame() {
