@@ -360,8 +360,7 @@ export class Zoo extends Phaser.Scene {
 	}
 
 	endGame() {
-		// Change this so that it completes the level, then goes to the next level in the order
-		//completeLevel("Lab", "Credits");
-		this.scene.start("longBeach");
+		completeLevel("Zoo", "Beach");
+		this.scene.start("Beach");
 	}
 }
