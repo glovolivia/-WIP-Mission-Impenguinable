@@ -8,8 +8,10 @@ export class Controls extends Phaser.Scene {
     
     preload() {
         this.load.image('backgroundCC', 'assets/Graphics/IMG_0146.png');
-        this.load.image('close', 'assets/Graphics/iconCross_grey.png');
-
+        this.load.spritesheet('close', 'assets/Graphics/UI/arrowsleft.png', {
+            frameWidth: 24,
+            heightWidth: 24,
+        });
     
     }
     
