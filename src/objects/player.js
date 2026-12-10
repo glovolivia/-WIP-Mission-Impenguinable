@@ -82,24 +82,26 @@ export class Player extends Phaser.Physics.Arcade.Sprite{
 
         //temp movement code so its quick for testing
         this.setVelocity(0, 0);
+
+        if(up) { this.setVelocityY(-this.speed) }
+        if(down) {this.setVelocityY(this.speed)}
+        if(right) { this.setVelocityX(this.speed)}
+        if(left) {this.setVelocityX(-this.speed)}
+
         if(up) { 
-            this.setVelocityY(-this.speed);
             this.play('walk-up-kowalski', true);
             //SAME FOR BOTH
         }
         else if(down) {
-            this.setVelocityY(this.speed);
             this.play('walk-down-kowalski', true);
             //SAME FOR BOTH
         }
         else if(right) {
-            this.setVelocityX(this.speed);
             this.setFlipX(false);
             this.play(`walk-right-${this.character}`, true);
         }
         else if(left) {
-            this.setVelocityX(-this.speed);
-            this.setFlipX(this.character === 'rico');
+            this.setFlipX(true);
             this.play(`walk-right-${this.character}`, true);
         } else {
             this.anims.stop();
