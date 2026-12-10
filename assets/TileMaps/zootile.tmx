@@ -587,10 +587,10 @@
   <object id="71" gid="88" x="192" y="240" width="16" height="16" rotation="90">
    <properties>
     <property name="activated" type="bool" value="true"/>
-    <property name="index" type="int" value="0"/>
+    <property name="index" type="int" value="2"/>
    </properties>
   </object>
-  <object id="72" gid="77" x="800" y="608" width="16" height="16" rotation="-90">
+  <object id="72" gid="77" x="800" y="592" width="16" height="16" rotation="-90">
    <properties>
     <property name="index" type="int" value="0"/>
     <property name="pressure_plate" type="bool" value="true"/>
@@ -631,7 +631,7 @@
   </object>
   <object id="80" gid="77" x="304" y="448" width="16" height="16">
    <properties>
-    <property name="index" type="int" value="0"/>
+    <property name="index" type="int" value="4"/>
     <property name="pressure_plate" type="bool" value="true"/>
    </properties>
   </object>
@@ -642,7 +642,10 @@
   </object>
   <object id="82" gid="54" x="448" y="384" width="16" height="16">
    <properties>
-    <property name="dialogue" value="Even the sweetest of Privates will not stop my plans to take over Manhattan, I Professor Blowkus will have ALL the power. Skipper fought hard, but I alwas knew Private would follow me if I told him I have unicorns... I'm almost sad, he's so innocent. "/>
+    <property name="dialogue">Even the sweetest of Privates will not stop my plans to take over Manhattan,
+I Doctor Blowhole will have ALL the power. Skipper fought hard, but I alwas
+knew Private would follow me if I told him I have unicorns... I'm almost sad,
+he's so innocent. </property>
    </properties>
   </object>
   <object id="83" gid="13" x="848" y="352" width="16" height="16">
