@@ -37,7 +37,7 @@ export class Zoo extends Phaser.Scene {
 		});
 
 		//These are all just for testing, will need more proper looking art assets
-		this.load.image('finish_line', 'assets/Graphics/window.png')
+		this.load.image('finish_line_oliv', 'assets/TileMaps/TileSets/Pixel_Top-down_Town_Tileset_v1.0/PNG/native/road/road_h.png')
 		this.load.image('gate', 'assets/Graphics/chain.png');
 		this.load.image('pressure_plate', 'assets/TileMaps/TileSets/Pixel_Top-down_Town_Tileset_v1.0/PNG/native/props/stop_sign.png');
 		this.load.image('pressure_plate_down', 'assets/TileMaps/TileSets/Pixel_Top-down_Town_Tileset_v1.0/PNG/native/props/street_sign.png');
@@ -242,7 +242,7 @@ export class Zoo extends Phaser.Scene {
 		for (const obj of layer.objects) {
 			if (!getProp(obj, "goal", false)) continue;
 
-			const goal = this.goals.create(obj.x + TILE / 2, obj.y - TILE / 2, "finish_line");
+			const goal = this.goals.create(obj.x + TILE / 2, obj.y - TILE / 2, "finish_line_oliv");
 			goal.setDepth(20);
 			goal.setDisplaySize(TILE, TILE);
 			goal.refreshBody();
