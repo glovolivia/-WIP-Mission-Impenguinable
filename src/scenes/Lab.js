@@ -73,6 +73,8 @@ export class Lab extends Phaser.Scene {
 		this.cameras.main.setRoundPixels(true);
 
 		this.finish = this.add.group("finish_line");
+		this.requirementK = false;
+		this.requirementR = false;
 
 		let objects = map.getObjectLayer("collectibles");
 		if (objects) {
@@ -143,7 +145,17 @@ export class Lab extends Phaser.Scene {
 
 		this.physics.world.overlap(this.player, this.goals, (p, f) => {
 			//play win sfx
-			this.endGame();
+			this.requirementK = true;
+			if(this.requirementK && this.requirementR){
+				this.endGame();
+			}
+		});
+		this.physics.world.overlap(this.playerRico, this.goals, (p, f) => {
+			//play win sfx
+			this.requirementR = true;
+			if(this.requirementK && this.requirementR){
+				this.endGame();
+			}
 		});
 	}
 
