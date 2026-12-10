@@ -52,8 +52,8 @@ export class Lab extends Phaser.Scene {
 		this.platforms = map.createLayer('Obstacle', tileSets, 0, 0);
 		this.platforms.setCollisionByExclusion([-1]);
 
-		this.player = new Kowalski(this, 560, 365);
-		this.playerRico = new Rico(this, 560, 950);
+		this.player = new Kowalski(this, 1150, 275);
+		this.playerRico = new Rico(this, 1150, 380);
 		//Imma say Rico = true | Kowalski = false;
 		this.playingKowalski = true;
 		this.swap =  this.input.keyboard.addKey("E");
